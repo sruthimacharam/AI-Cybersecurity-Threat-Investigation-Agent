@@ -193,6 +193,13 @@ The API returns an investigation report and generates JSON and TXT report files.
 - Advanced agent tool-calling workflows
 - Deployment to a cloud platform
 
+## Application Demo
+
+The following screenshot shows the Streamlit interface
+and the generated cybersecurity investigation report.
+
+![Cybersecurity Investigation Demo](screenshots/investigation_demo.png)
+
 ## Disclaimer
 
 This project is intended for educational and defensive cybersecurity investigation purposes. Its findings are preliminary and should not replace professional security investigation or incident response procedures.
