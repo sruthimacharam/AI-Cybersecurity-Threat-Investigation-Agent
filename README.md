@@ -246,7 +246,7 @@ Investigation reports are exported to the `reports/` directory in JSON and TXT f
 
 ## Project Screenshot
 
-![Investigation Demo](screenshots/investigation_demo.png)
+![Investigation Demo](Screenshots/investigation_demo.png)
 
 ## 🔮 Future Enhancements
 
