@@ -1,60 +1,64 @@
-<<<<<<< HEAD
+# 🛡️ AI Cybersecurity Threat Investigation Agent
 
-# AI Cybersecurity Threat Investigation Agent
+An AI-assisted cybersecurity investigation system that analyzes suspicious emails, identifies potential phishing indicators, assesses risk and generates detailed investigation reports using Large Language Models (LLMs) and Retrieval-Augmented Generation (RAG).
 
-An AI-powered cybersecurity investigation system that analyzes suspicious emails, identifies potential phishing indicators, assesses risk, maps findings to MITRE ATT&CK techniques, and generates investigation reports.
+## 📌 Project Overview
 
-## Project Overview
+The **AI Cybersecurity Threat Investigation Agent** is a Python-based application designed to assist in investigating suspicious emails.
 
-The AI Cybersecurity Threat Investigation Agent combines rule-based security analysis, Retrieval-Augmented Generation (RAG), and a locally hosted Large Language Model (LLM).
+It combines rule-based security analysis, RAG-based knowledge retrieval and locally hosted LLMs to generate structured cybersecurity investigation reports.
 
-It helps investigate suspicious emails by examining email content, URLs, and IP addresses.
+The application provides a Streamlit interface for users and a FastAPI backend for processing investigation requests.
 
-## Key Features
+## ✨ Key Features
 
-- Email phishing indicator detection
-- Suspicious URL analysis
-- IP address classification
-- Threat indicator classification
-- Automated risk assessment
-- MITRE ATT&CK technique mapping
-- RAG-based cybersecurity knowledge retrieval
-- Local LLM-powered investigation reports
-- JSON and TXT report generation
-- FastAPI backend
-- Streamlit user interface
+- **Email Analysis:** Detects suspicious indicators such as urgency, generic greetings and requests for sensitive information.
+- **URL Analysis:** Identifies potentially suspicious URL patterns, including HTTP usage and suspicious keywords.
+- **IP Address Analysis:** Classifies IP addresses as public, private, loopback or other address types.
+- **Threat Intelligence Classification:** Identifies URL and IP indicators using local classification.
+- **Risk Assessment:** Calculates a heuristic risk score and categorizes the result as Low, Medium or High.
+- **MITRE ATT&CK Mapping:** Maps potential phishing-related findings to relevant MITRE ATT&CK techniques.
+- **RAG Integration:** Retrieves relevant cybersecurity knowledge using ChromaDB and Ollama embeddings.
+- **LLM-Powered Investigation:** Uses a locally hosted Llama 3.2 model to generate investigation reports.
+- **Report Generation:** Exports investigation results in JSON and TXT formats.
+- **Interactive Interface:** Provides a Streamlit frontend for submitting suspicious emails and viewing reports.
+- **REST API:** Uses FastAPI to process investigation requests.
 
-## Technology Stack
+## 🧰 Technologies Used
 
-| Technology | Purpose |
+| Category | Technologies |
 |---|---|
-| Python | Core programming |
-| LangChain | LLM integration |
-| Ollama | Local LLM execution |
-| Llama 3.2 | Investigation report generation |
-| Nomic Embed Text | Text embeddings |
-| ChromaDB | Vector database |
-| FastAPI | Backend API |
-| Streamlit | Frontend |
-| MITRE ATT&CK | Threat technique mapping |
+| Programming Language | Python |
+| LLM | Llama 3.2 |
+| LLM Runtime | Ollama |
+| AI Framework | LangChain |
+| RAG | Retrieval-Augmented Generation |
+| Vector Database | ChromaDB |
+| Embeddings | nomic-embed-text |
+| Backend | FastAPI |
+| Frontend | Streamlit |
+| API Testing | FastAPI Swagger UI |
+| Unit Testing | Python unittest |
 
-## System Architecture
+## 🏗️ Project Architecture
 
-1. User submits suspicious email.
-2. Email analysis module detects phishing indicators.
-3. URL analysis module checks suspicious URL patterns.
-4. IP analysis module classifies IP addresses.
-5. Threat intelligence module classifies indicators locally.
-6. Risk assessment module calculates a risk score.
-7. MITRE mapping module identifies potential techniques.
-8. RAG retrieves relevant cybersecurity knowledge.
-9. Llama 3.2 generates an investigation report.
-10. Reports are exported as JSON and TXT files.
+The application follows a modular investigation workflow.
 
-## Project Structure
+1. User submits a suspicious email through the Streamlit interface.
+2. FastAPI receives the investigation request.
+3. Email Analysis identifies suspicious email indicators.
+4. URL and IP Analysis modules inspect extracted indicators.
+5. Threat Intelligence classifies the indicators locally.
+6. Risk Assessment calculates a risk score.
+7. MITRE Mapping identifies potential ATT&CK techniques.
+8. The Retrieval Agent retrieves relevant cybersecurity knowledge from ChromaDB.
+9. The locally hosted Llama 3.2 model generates an investigation report.
+10. The Report Export module saves results in JSON and TXT formats.
+
+## 📂 Project Structure
 
 ```text
-AI_Cybersecurity_Threat_Investigation_Agent/
+AI-Cybersecurity-Threat-Investigation-Agent/
 │
 ├── agents/
 │   ├── email_analysis_agent.py
@@ -87,19 +91,25 @@ AI_Cybersecurity_Threat_Investigation_Agent/
 ├── streamlit_app.py
 ├── main.py
 ├── requirements.txt
-└── README.md
+├── README.md
+└── .gitignore
 ```
 
-## Installation
+## ⚙️ Installation and Setup
 
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-cd AI_Cybersecurity_Threat_Investigation_Agent
+git clone https://github.com/sruthimacharam/AI-Cybersecurity-Threat-Investigation-Agent.git
 ```
 
-### 2. Create a virtual environment
+### 2. Navigate to the project directory
+
+```bash
+cd AI-Cybersecurity-Threat-Investigation-Agent
+```
+
+### 3. Create a virtual environment
 
 ```bash
 python -m venv venv
@@ -108,105 +118,150 @@ python -m venv venv
 Activate it on Windows:
 
 ```powershell
-venv\Scripts\Activate.ps1
+venv\Scripts\activate
 ```
 
-### 3. Install dependencies
+### 4. Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Install Ollama
+### 5. Install and configure Ollama
 
-Install Ollama and pull the required models:
+Download Ollama:
+
+https://ollama.com/
+
+Pull the required models:
 
 ```bash
 ollama pull llama3.2
+```
+
+```bash
 ollama pull nomic-embed-text
 ```
 
-### 5. Build the knowledge base
+Ensure Ollama is running before starting the application.
 
-Run the knowledge base creation script:
+## 🚀 Running the Application
+
+### Step 1: Create the cybersecurity knowledge base
+
+Run this command from the project root:
 
 ```bash
 python -c "from agents.knowledge_base import create_knowledge_base; create_knowledge_base()"
 ```
 
-## Running the Application
+This process:
+- Reads the cybersecurity knowledge file.
+- Splits the content into smaller chunks.
+- Generates embeddings using Ollama.
+- Stores the embeddings in ChromaDB.
 
-### Start the FastAPI backend
+### Step 2: Start the FastAPI backend
 
 ```bash
 uvicorn api:app --reload
 ```
 
-API documentation:
+API URL:
+
+http://127.0.0.1:8000
+
+Swagger documentation:
 
 http://127.0.0.1:8000/docs
 
-### Start the Streamlit frontend
+### Step 3: Start the Streamlit frontend
 
-Open another terminal, activate the virtual environment, and run:
+Open another terminal, activate the virtual environment and run:
 
 ```bash
 streamlit run streamlit_app.py
 ```
 
-### Run automated tests
+Open the local Streamlit URL displayed in your terminal, usually:
+
+http://localhost:8501
+
+## 🔍 API Usage
+
+**Endpoint:**
+
+```text
+POST /investigate
+```
+
+**Request Body:**
+
+```json
+{
+  "email_content": "Urgent! Your account will be suspended today. Please verify your account immediately."
+}
+```
+
+The API processes the email and returns the investigation status and generated report.
+
+## 🧪 Testing
+
+Run automated unit tests using:
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-## API Endpoint
+The test suite covers:
 
-### POST /investigate
+- Email analysis
+- URL analysis
+- IP address analysis
+- MITRE ATT&CK mapping
+- Risk assessment
 
-Example request:
+## 📊 Sample Investigation Output
 
-```json
-{
-  "email_content": "Urgent! Verify your account immediately."
-}
-```
+The application generates a structured report containing:
 
-The API returns an investigation report and generates JSON and TXT report files.
+- Email legitimacy assessment
+- Possible threat type
+- Suspicious indicators and evidence
+- URL and IP analysis
+- Potential MITRE ATT&CK mappings
+- Risk score and risk level
+- Recommended security actions
 
-## Current Limitations
+Investigation reports are exported to the `reports/` directory in JSON and TXT formats.
 
-- Threat reputation is not yet verified through external threat intelligence services.
-- URL checks are based on local patterns, not live website analysis.
-- Public IP classification does not establish malicious activity.
-- Risk scores use initial project-specific heuristic weights.
-- MITRE ATT&CK mappings are potential associations, not confirmed attack classifications.
-- The analysis pipeline is modular and orchestrated; it does not yet consist of independent autonomous agents.
+## ⚠️ Limitations
 
-## Future Improvements
+- Threat intelligence currently uses local indicator classification and does not integrate external reputation feeds.
+- Public IP classification does not establish whether an IP address is malicious.
+- URL inspection uses local heuristic checks and does not verify website reputation.
+- Risk scores are based on custom heuristic rules and are not standardized security ratings.
+- MITRE ATT&CK mappings represent potential technique matches, not confirmed attack activity.
+- LLM-generated reports should be reviewed before being used for real security decisions.
 
-- External threat intelligence API integration
-- Domain and file hash reputation checks
-- PDF investigation report generation
-- Improved risk scoring
-- More comprehensive MITRE ATT&CK mapping
-- Advanced agent tool-calling workflows
-- Deployment to a cloud platform
+## 🔮 Future Enhancements
 
-## Application Demo
+- Integration with external threat intelligence APIs.
+- Domain and file hash reputation analysis.
+- Enhanced phishing detection using machine learning.
+- PDF report generation.
+- Improved risk scoring and evidence correlation.
+- Expanded MITRE ATT&CK technique coverage.
+- Additional automated security investigation capabilities.
 
-The following screenshot shows the Streamlit interface
-and the generated cybersecurity investigation report.
+## 👩‍💻 Author
 
-![Cybersecurity Investigation Demo](screenshots/investigation_demo.png)
+**Sruthi Reddy**
 
-## Disclaimer
+GitHub: [@sruthimacharam](https://github.com/sruthimacharam)
 
-This project is intended for educational and defensive cybersecurity investigation purposes. Its findings are preliminary and should not replace professional security investigation or incident response procedures.
+Project Repository: [AI Cybersecurity Threat Investigation Agent](https://github.com/sruthimacharam/AI-Cybersecurity-Threat-Investigation-Agent)
 
-## Author
+---
 
-Sruthi Reddy
-=======
-# AI-Cybersecurity-Threat-Investigation-Agent
->>>>>>> origin/main
+⭐ If you find this project interesting, feel free to explore the repository and its implementation.
