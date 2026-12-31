@@ -1,0 +1,83 @@
+CYBERSECURITY THREAT INVESTIGATION KNOWLEDGE BASE
+
+1. PHISHING ATTACKS
+
+Phishing is a social engineering attack in which attackers
+impersonate trusted organizations or individuals to trick
+users into sharing sensitive information.
+
+Common indicators:
+- Urgent or threatening messages.
+- Requests for passwords or OTPs.
+- Generic greetings such as Dear Customer.
+- Unexpected links or attachments.
+- Messages pretending to be from banks or organizations.
+
+Recommended actions:
+- Do not click suspicious links.
+- Do not share passwords or OTPs.
+- Verify the sender through official channels.
+- Report suspicious emails to the security team.
+
+2. SUSPICIOUS URL INDICATORS
+
+A URL may require investigation when it contains:
+- HTTP instead of HTTPS.
+- IP addresses instead of recognizable domain names.
+- Unusually long or confusing URLs.
+- Misleading login or verification keywords.
+- Unexpected redirects or suspicious domains.
+
+Important:
+These indicators alone do not prove that a URL is malicious.
+
+3. IP ADDRESS INVESTIGATION
+
+An IP address identifies a device or network interface.
+
+IP address categories:
+- Public IP: Routable on the public internet.
+- Private IP: Used within private networks.
+- Loopback IP: Refers to the local device.
+- Reserved IP: Set aside for special purposes.
+
+Important:
+A public IP address does not automatically indicate malicious activity.
+IP reputation requires reliable threat intelligence sources.
+
+4. INDICATORS OF COMPROMISE (IOC)
+
+An Indicator of Compromise is an observable artifact
+that may suggest malicious activity.
+
+Examples:
+- Suspicious IP addresses.
+- Malicious URLs.
+- File hashes.
+- Suspicious domains.
+- Unexpected network connections.
+
+IOCs should be investigated and verified using trusted sources.
+
+5. RISK ASSESSMENT
+
+Risk assessment evaluates the potential severity of a security threat.
+
+Possible risk levels:
+- Low: Few suspicious indicators detected.
+- Medium: Multiple suspicious indicators detected.
+- High: Several significant indicators detected.
+
+A risk score is only as reliable as the detection rules
+and evidence used to calculate it.
+
+6. SECURITY RESPONSE
+
+When a phishing email is suspected:
+- Avoid clicking links or downloading attachments.
+- Do not provide sensitive information.
+- Preserve the original email for investigation.
+- Notify the security team.
+- Block confirmed malicious indicators according
+  to organizational security procedures.
+- Monitor affected accounts and systems.
