@@ -244,6 +244,10 @@ Investigation reports are exported to the `reports/` directory in JSON and TXT f
 - MITRE ATT&CK mappings represent potential technique matches, not confirmed attack activity.
 - LLM-generated reports should be reviewed before being used for real security decisions.
 
+## Project Screenshot
+
+![Investigation Demo](screenshots/investigation_demo.png)
+
 ## 🔮 Future Enhancements
 
 - Integration with external threat intelligence APIs.
