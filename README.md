@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 
 # AI Cybersecurity Threat Investigation Agent
 
@@ -199,3 +200,6 @@ This project is intended for educational and defensive cybersecurity investigati
 ## Author
 
 Sruthi Reddy
+=======
+# AI-Cybersecurity-Threat-Investigation-Agent
+>>>>>>> origin/main
